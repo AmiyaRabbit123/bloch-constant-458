@@ -1,0 +1,10 @@
+cert458000.json.gz 2cdc9daf720ebfb8ac5dc590f746cbc13aef65abbd5f8108cfc63670e00435c9
+Appended constraints: 12
+Old leaves / split / directly pruned / recentered without splitting: (1540, 1240, 4, 194)
+Upstream integer verifier PASS 229/500 {'leaves_3d': 0, 'leaves_5d': 19211, 'pruned_c3': 8, 'pruned_cap': 12695, 'total_arcs': 1618534, 'min_slack_Q': 7154, 'n_caps': 88, 'n_mins': 176, 'rho_orig_lo_Q': 29615941061, 'c3_cap_Q': 227461467997}
+Old geometry rejected at new target: Arc (0->66) failed target: slack_Q=-337835358
+Negative controls rejected: 8
+Dual checks: caps 88 minorants 176 origin lower (1e-9) 430968664
+Leaves 19211 pruned 12703 arcs 1618534
+Minimum floor in 1e-12 units: 458000105029 (leaf, start, end, plane, flip) (14048, 666, 672, 149, 0)
+Integer replay PASS: 229/500

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["C57a.bloch_endpoint", "C57a.bloch_458"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,6 @@
+Source fingerprint: 81bbc00329d607a2a08061cc6e1cfccc3145781be1f71dc61ec54166ee3d4381
+'C57a.bloch_458' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C57a.bloch_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+C57a.bloch_458 : 229 / 500 ≤ C57a.blochConst
+C57a.bloch_endpoint {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1)) (hf0 : ‖deriv f 0‖ = 1) :
+  ∃ c U, IsOpen U ∧ U ⊆ Metric.ball 0 1 ∧ Set.InjOn f U ∧ f '' U = Metric.ball c (229 / 500)

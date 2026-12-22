@@ -1,0 +1,22 @@
+module
+
+public import Bloch.Composition
+
+@[expose] public section
+namespace C57a.Bloch
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+
+-- 0 covered, 2 excluded, 0 arcs.
+private theorem box162_0 : Covered ⟨-68719476736, 0, 0, -347892350976, 0⟩ ⟨-68182605824, 1777042718, 3554085437, -333396836352, 14495514624⟩ :=
+  checkedPrune 79 (by decide +kernel)
+
+private theorem box162_1 : Covered ⟨-68719476736, 1777042718, 0, -347892350976, 0⟩ ⟨-68182605824, 3554085437, 3554085437, -333396836352, 14495514624⟩ :=
+  checkedPrune 79 (by decide +kernel)
+
+private theorem box162_2 : Covered ⟨-68719476736, 0, 0, -347892350976, 0⟩ ⟨-68182605824, 3554085437, 3554085437, -333396836352, 14495514624⟩ :=
+  @joinChecked ⟨-68719476736, 0, 0, -347892350976, 0⟩ ⟨-68182605824, 3554085437, 3554085437, -333396836352, 14495514624⟩ 1 1777042718 box162_0 box162_1
+
+theorem part162 : Covered ⟨-68719476736, 0, 0, -347892350976, 0⟩ ⟨-68182605824, 3554085437, 3554085437, -333396836352, 14495514624⟩ := box162_2
+
+end C57a.Bloch

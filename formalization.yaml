@@ -1,0 +1,51 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "A lower bound of 0.458 for Bloch's constant by five-dimensional coefficient refinement",
+    "description": "The classical Bloch constant is at least 229/500 = 0.458. Every holomorphic function on the open unit disk with derivative of modulus one at zero maps an open subset bijectively onto an open disk of this exact radius. The proof refines a five-dimensional coefficient partition, adds twelve separating inequalities and checks a disk center on each surviving box by kernel reduction.",
+    "authors": ["PeiFeng Zeng"],
+    "responsible_maintainers": ["PeiFeng Zeng"],
+    "license": "CC-BY-NC-SA-4.0"
+  },
+  "classification": {"arxiv": ["math.CV"], "msc2020": ["30C25", "30C55", "65G20"]},
+  "sources": [
+    {
+      "title": "A Lower Bound of 0.452015 for Bloch's Constant",
+      "authors": ["G. Du"], "type": "other", "relationship": "adapts",
+      "id": "https://github.com/math-optimization-problems/c57a-bloch-constant/tree/7a8ab628ac24e9163af2b1da3bd5ecbca03a5081/lower-bound-lean",
+      "license": "CC-BY-NC-SA-4.0",
+      "note": "Analytic reduction, fixed-point verification and soundness proofs, and the separate third-coefficient witness."
+    },
+    {
+      "title": "A lower bound of 0.4528 for Bloch's constant by adaptive recentering",
+      "authors": ["PeiFeng Zeng"], "type": "paper", "relationship": "adapts",
+      "id": "https://hexagonmath.org/2612.05771v1",
+      "location": "https://github.com/AmiyaRabbit123/bloch-constant-4528/tree/e7a10ea7788caa50bc54ed7eee3db14a076c3bbe",
+      "note": "Adaptive recentering and the endpoint argument. The new certificate does not use the earlier 223 boundary estimates."
+    },
+    {
+      "title": "Certified Lower Bound B >= 453/1000 = 0.4530 for Bloch's Constant (C_57a, v3)",
+      "authors": ["Nakul Tiruviluamala"], "type": "other", "relationship": "adapts",
+      "id": "https://github.com/theslyprofessor/c57a-bloch-lb-v3/tree/4e9039fe04c0b1984671bace77383803bfe0f4a7",
+      "license": "MIT",
+      "note": "Initial five-dimensional subdivision, dual samples, 176 boundary rows, 76 constraints and the original integer checker."
+    },
+    {"title": "On Bloch's constant", "authors": ["Mario Bonk"], "type": "paper", "relationship": "background", "id": "doi:10.1090/S0002-9939-1990-0979048-8"},
+    {"title": "An improved lower bound for Bloch's constant", "authors": ["Frank Wikstr\u00f6m"], "type": "paper", "relationship": "background", "id": "arxiv:2608.17660v1"}
+  ],
+  "related_formalizations": [
+    {"id": "https://github.com/math-optimization-problems/c57a-bloch-constant/tree/7a8ab628ac24e9163af2b1da3bd5ecbca03a5081/lower-bound-lean", "relationship": "adapts", "note": "Fourth-coefficient term, new geometry and a new finite replay."},
+    {"id": "https://github.com/AmiyaRabbit123/bloch-constant-4528/tree/e7a10ea7788caa50bc54ed7eee3db14a076c3bbe", "relationship": "adapts", "note": "Reuses the exact-radius transfer at a new target."}
+  ],
+  "status": {
+    "scope": "Solution proves C57a.bloch_458 and C57a.bloch_endpoint. The two deliberate holes in the independent Challenge specification are excluded from the proof counts. Search heuristics, witness statistics and historical comparisons are not formalized.",
+    "sorry_count": 0, "sorry_in_definitions": 0,
+    "axioms": ["propext", "Quot.sound", "Classical.choice"]
+  },
+  "automation": {
+    "methods": [{"method": "agent", "framework": "OpenAI Codex", "tool_setup": "Lean 4.36.0, Mathlib, Python, NumPy, SciPy/HiGHS.", "prompting_notes": "The initiator requested a stronger lower bound, a Lean formalization and reproducibility checks. Codex assisted with mathematical arguments, computational search, certificate generation, implementation, kernel checks and drafting."}],
+    "notes": "Optimization suggested candidate data. Lean checks the witnesses by integer arithmetic, without trusting either the search or the separate Python replays."
+  },
+  "fidelity": {"divergences": "The target is 229/500, not the earlier 0.452015, 0.4528 or 0.4530. The endpoint statement uses unit derivative norm and exact image equality on an open subset. The infimum definition uses derivative one. Neither statement asserts optimality."},
+  "review": {"status": "unchecked", "notes": "Local kernel replay and axiom audit, plus two integer checks of related finite data. No independent review or registry acceptance is claimed."}
+}

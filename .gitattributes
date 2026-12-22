@@ -1,0 +1,4 @@
+# Preserve the certificate and replay source bytes across platforms.
+* -text
+*.gz binary
+*.zip binary

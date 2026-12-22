@@ -1,0 +1,10 @@
+.lake/
+.kernel/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+.env
+local.ps1

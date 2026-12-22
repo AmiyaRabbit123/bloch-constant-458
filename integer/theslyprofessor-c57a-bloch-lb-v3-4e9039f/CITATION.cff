@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this certificate or verifier, please cite it as below."
+type: software
+title: "Certified Lower Bound B >= 453/1000 = 0.4530 for Bloch's Constant (C_57a, v3)"
+authors:
+  - family-names: "Tiruviluamala"
+    given-names: "Nakul"
+    orcid: "https://orcid.org/0009-0006-0839-4667"
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/theslyprofessor/c57a-bloch-lb-v3"
+abstract: "Standalone zero-float pure Python 3 standard-library certificate and verifier establishing Bloch's constant lower bound C_57a = B >= 453/1000 = 0.4530."
