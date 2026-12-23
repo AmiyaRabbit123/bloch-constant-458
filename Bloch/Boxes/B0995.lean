@@ -1,6 +1,23 @@
 module
 
 public import Bloch.Composition
+public import Bloch.Tiles.T000
+public import Bloch.Tiles.T001
+public import Bloch.Tiles.T002
+public import Bloch.Tiles.T003
+public import Bloch.Tiles.T004
+public import Bloch.Tiles.T005
+public import Bloch.Tiles.T006
+public import Bloch.Tiles.T007
+public import Bloch.Tiles.T008
+public import Bloch.Tiles.T009
+public import Bloch.Tiles.T010
+public import Bloch.Tiles.T012
+public import Bloch.Tiles.T013
+public import Bloch.Tiles.T017
+public import Bloch.Tiles.T018
+public import Bloch.Tiles.T027
+public import Bloch.Tiles.T051
 
 @[expose] public section
 namespace C57a.Bloch
@@ -12,7 +29,7 @@ private theorem box995_0 : Covered ⟨-51539607552, 28432683499, 142163417497, 0
   checkedPrune 61 (by decide +kernel)
 
 private theorem box995_1 : Covered ⟨-47244640256, 28432683499, 142163417497, 0, -463856467968⟩ ⟨-42949672960, 42649025249, 156379759247, 115964116992, 463856467968⟩ :=
-  checkedLeaf 282940249 (-3191007330) [12490, 24866, 31019, 33987, 37059, 49347, 61629, 73783, 86043, 98509, 110797, 123105, 135310, 147633, 159894, 172172, 184479, 196614, 209161, 221484, 233696, 245964, 258252, 270362, 282678, 294966, 307438, 319682, 325826, 332074, 344362, 356650, 368743, 381111, 393445, 405539, 417827, 430105, 442393, 454679, 466985, 479273, 491561, 504000, 516288, 528580, 540967, 553230, 565261, 577549, 589837, 602168, 614440, 626728, 639128, 651288, 663576, 675864, 688372, 700658, 712950, 725220, 737462] (by decide +kernel)
+  Cache.leaf 282940249 (-3191007330) [arc611,arc155,arc343,arc10631,arc1641,arc890,arc1554,arc54,arc1060,arc213,arc84,arc368,arc748,arc156,arc185,arc3397,arc1795,arc336,arc1470,arc1160,arc3166,arc849,arc376,arc1606,arc262,arc63,arc514,arc539,arc802,arc1712,arc248,arc61,arc3485,arc7250,arc3272,arc3505,arc1761,arc5100,arc2341,arc1621,arc4058,arc1318,arc813,arc1496,arc980,arc2280,arc6817,arc1348,arc2770,arc872,arc1267,arc5101,arc604,arc214,arc19945,arc6967,arc4702,arc4704,arc833,arc626,arc824,arc548,arc3811] (by decide +kernel)
 
 private theorem box995_2 : Covered ⟨-47244640256, 28432683499, 156379759247, 0, -463856467968⟩ ⟨-42949672960, 42649025249, 170596100997, 115964116992, 463856467968⟩ :=
   checkedPrune 61 (by decide +kernel)

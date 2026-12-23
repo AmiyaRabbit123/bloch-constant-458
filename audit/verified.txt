@@ -1,4 +1,4 @@
-Source fingerprint: 81bbc00329d607a2a08061cc6e1cfccc3145781be1f71dc61ec54166ee3d4381
+Incremental audit efa3a56846c8869c9f25f69a1bba90adc2dafc03b6044f6848fd0b1073a94193
 'C57a.bloch_458' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C57a.bloch_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 C57a.bloch_458 : 229 / 500 ≤ C57a.blochConst

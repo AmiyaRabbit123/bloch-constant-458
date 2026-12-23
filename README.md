@@ -23,17 +23,22 @@ Both theorems are in [Solution.lean](Solution.lean):
 The [archived kernel project](archive/Lean458-Kernel-verified.zip) is the
 exact source bundle identified in the manuscript. Its SHA-256 is
 `8d8346e05caf11a86d082b43a5bbfdab6d403054f090a80480450e67ae9b72ef`.
-It contains all 1,525 proof and audit modules and a local run record, not
-compiled objects. The same 1,525 Lean files are here unmodified. The checkout
-also includes an isolated comparison specification, a Lake target for it,
-the integer replay, metadata and checksums. `SHA256SUMS.txt` covers the
+It contains the original 1,525 proof and audit modules, its own build driver
+and a local run record, not compiled objects.
+
+This checkout has 1,601 proof and audit modules plus the isolated comparison
+specification. It shares angular data across boxes without changing either
+theorem, the dual rows or the subdivision. The [local audit](audit/NOTES.md)
+was incremental: 103 unchanged modules were reused after checking their
+hashes. It is not an independent verification. `SHA256SUMS.txt` covers all
 tracked files other than itself.
 
 ## Reproduce the Lean proof
 
 Use a fresh checkout, Git, elan with Lean 4.36.0, and Python 3.10 or newer.
 The manifest pins Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
-From the repository root (or the extracted `Lean458-Kernel` directory):
+Run from the repository root for the shared version. For the original version,
+run the same commands inside the extracted `Lean458-Kernel` directory:
 
 ```sh
 lake exe cache get
@@ -71,7 +76,11 @@ The subdivision excludes 12,703 boxes (8 by the cubic bound, 10,593 by
 inherited constraints and 2,102 by twelve new ones). Each of the 19,211
 remaining boxes uses a fixed disk center. On each arc the selected row
 bounds the boundary distance by two endpoint tests and a curvature penalty.
-The kernel checks 1,618,551 arcs. [Replay.lean](Bloch/Replay.lean) assembles
+The kernel checks 1,618,551 arcs. The 75 [tile modules](Bloch/Tiles) supply
+28,708 distinct entries. [ArcCache.lean](Bloch/ArcCache.lean) proves that the
+shared data give the original arc test and that each chain covers the full
+boundary. Each box still has its own bounds and endpoint checks.
+[Replay.lean](Bloch/Replay.lean) assembles
 the checked rows and subtrees. [Endpoint.lean](Bloch/Endpoint.lean) transfers
 the exact radius to the original holomorphic map.
 

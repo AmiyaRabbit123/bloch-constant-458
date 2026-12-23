@@ -1,6 +1,30 @@
 module
 
 public import Bloch.Composition
+public import Bloch.Tiles.T000
+public import Bloch.Tiles.T001
+public import Bloch.Tiles.T002
+public import Bloch.Tiles.T003
+public import Bloch.Tiles.T004
+public import Bloch.Tiles.T006
+public import Bloch.Tiles.T008
+public import Bloch.Tiles.T009
+public import Bloch.Tiles.T010
+public import Bloch.Tiles.T011
+public import Bloch.Tiles.T012
+public import Bloch.Tiles.T013
+public import Bloch.Tiles.T017
+public import Bloch.Tiles.T019
+public import Bloch.Tiles.T021
+public import Bloch.Tiles.T022
+public import Bloch.Tiles.T026
+public import Bloch.Tiles.T033
+public import Bloch.Tiles.T034
+public import Bloch.Tiles.T038
+public import Bloch.Tiles.T044
+public import Bloch.Tiles.T052
+public import Bloch.Tiles.T053
+public import Bloch.Tiles.T073
 
 @[expose] public section
 namespace C57a.Bloch
@@ -9,7 +33,7 @@ set_option maxHeartbeats 0
 
 -- 1 covered, 0 excluded, 60 arcs.
 private theorem box1348_0 : Covered ⟨-17179869184, 170596100997, 0, -463856467968, -463856467968⟩ ⟨0, 227461467997, 56865366999, 463856467968, 463856467968⟩ :=
-  checkedLeaf 554621770 (-44989714) [12379, 24637, 36874, 49344, 61636, 73924, 86210, 98397, 110787, 122973, 135358, 147653, 159823, 172225, 184513, 196801, 208905, 221191, 233479, 245766, 258056, 270346, 282816, 294990, 307391, 319679, 331967, 344258, 356546, 368834, 381123, 393406, 405694, 417871, 430273, 442379, 454673, 466951, 479322, 491526, 503816, 516104, 528392, 540864, 553152, 565326, 577727, 590018, 602205, 614493, 626885, 639173, 651457, 663745, 675849, 688137, 700476, 712794, 725082, 737370] (by decide +kernel)
+  Cache.leaf 554621770 (-44989714) [arc6844,arc285,arc1567,arc570,arc1312,arc743,arc13410,arc13147,arc8805,arc20663,arc10013,arc20664,arc28361,arc3186,arc4455,arc28362,arc345,arc7535,arc17087,arc14875,arc8803,arc3889,arc8114,arc4607,arc1471,arc1316,arc1149,arc1746,arc3922,arc20297,arc4948,arc804,arc5285,arc8715,arc20683,arc3781,arc12793,arc20685,arc28363,arc28364,arc317,arc169,arc267,arc1167,arc1597,arc28365,arc8090,arc14877,arc1636,arc1532,arc1252,arc1050,arc523,arc1698,arc8100,arc20676,arc495,arc1763,arc2368,arc3334] (by decide +kernel)
 
 theorem part1348 : Covered ⟨-17179869184, 170596100997, 0, -463856467968, -463856467968⟩ ⟨0, 227461467997, 56865366999, 463856467968, 463856467968⟩ := box1348_0
 

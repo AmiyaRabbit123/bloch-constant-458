@@ -1,6 +1,33 @@
 module
 
 public import Bloch.Composition
+public import Bloch.Tiles.T000
+public import Bloch.Tiles.T001
+public import Bloch.Tiles.T002
+public import Bloch.Tiles.T003
+public import Bloch.Tiles.T004
+public import Bloch.Tiles.T005
+public import Bloch.Tiles.T006
+public import Bloch.Tiles.T007
+public import Bloch.Tiles.T008
+public import Bloch.Tiles.T009
+public import Bloch.Tiles.T010
+public import Bloch.Tiles.T011
+public import Bloch.Tiles.T013
+public import Bloch.Tiles.T014
+public import Bloch.Tiles.T016
+public import Bloch.Tiles.T017
+public import Bloch.Tiles.T019
+public import Bloch.Tiles.T021
+public import Bloch.Tiles.T024
+public import Bloch.Tiles.T026
+public import Bloch.Tiles.T030
+public import Bloch.Tiles.T032
+public import Bloch.Tiles.T035
+public import Bloch.Tiles.T039
+public import Bloch.Tiles.T040
+public import Bloch.Tiles.T046
+public import Bloch.Tiles.T056
 
 @[expose] public section
 namespace C57a.Bloch
@@ -9,7 +36,7 @@ set_option maxHeartbeats 0
 
 -- 1 covered, 0 excluded, 83 arcs.
 private theorem box439_0 : Covered ⟨-68719476736, 14216341749, 42649025249, 0, -463856467968⟩ ⟨-64424509440, 28432683499, 56865366999, 463856467968, 463856467968⟩ :=
-  checkedLeaf 411699283 (-4198304547) [6246, 12490, 18712, 24866, 37176, 49391, 61495, 73783, 86071, 98337, 110797, 123105, 135310, 147757, 159894, 172172, 184479, 196760, 209047, 221484, 233696, 245792, 258080, 270390, 282678, 294966, 307254, 319726, 332089, 344377, 356449, 362599, 368749, 375100, 381157, 384227, 384739, 385251, 385585, 386097, 387121, 393265, 405555, 417843, 430115, 442403, 454691, 466979, 479251, 491539, 503827, 516397, 528534, 540827, 553117, 565518, 577836, 589842, 602144, 614434, 626722, 639010, 651298, 663586, 675888, 682032, 685104, 686640, 687152, 687664, 688370, 694514, 700658, 702194, 702706, 703218, 703734, 704246, 705270, 706806, 712950, 725220, 737528] (by decide +kernel)
+  Cache.leaf 411699283 (-4198304547) [arc5726,arc12583,arc10298,arc560,arc15100,arc224,arc113,arc54,arc96,arc1499,arc84,arc368,arc748,arc383,arc185,arc3397,arc1795,arc104,arc6725,arc1160,arc3166,arc1436,arc3807,arc2635,arc262,arc63,arc55,arc97,arc7371,arc3695,arc4156,arc6387,arc9328,arc2579,arc10299,arc13757,arc17690,arc21694,arc11640,arc13694,arc12547,arc3744,arc2176,arc5167,arc1153,arc976,arc1201,arc1849,arc1760,arc1297,arc1561,arc1699,arc8181,arc2768,arc897,arc528,arc290,arc1738,arc1850,arc5724,arc3426,arc3204,arc4589,arc7669,arc3483,arc11677,arc13763,arc15394,arc17691,arc21695,arc21696,arc15395,arc5734,arc21697,arc21698,arc17692,arc17693,arc15396,arc21699,arc15368,arc6231,arc548,arc1289] (by decide +kernel)
 
 theorem part439 : Covered ⟨-68719476736, 14216341749, 42649025249, 0, -463856467968⟩ ⟨-64424509440, 28432683499, 56865366999, 463856467968, 463856467968⟩ := box439_0
 

@@ -1,6 +1,31 @@
 module
 
 public import Bloch.Composition
+public import Bloch.Tiles.T000
+public import Bloch.Tiles.T001
+public import Bloch.Tiles.T002
+public import Bloch.Tiles.T003
+public import Bloch.Tiles.T004
+public import Bloch.Tiles.T005
+public import Bloch.Tiles.T006
+public import Bloch.Tiles.T007
+public import Bloch.Tiles.T008
+public import Bloch.Tiles.T009
+public import Bloch.Tiles.T010
+public import Bloch.Tiles.T011
+public import Bloch.Tiles.T013
+public import Bloch.Tiles.T014
+public import Bloch.Tiles.T015
+public import Bloch.Tiles.T018
+public import Bloch.Tiles.T019
+public import Bloch.Tiles.T021
+public import Bloch.Tiles.T022
+public import Bloch.Tiles.T025
+public import Bloch.Tiles.T028
+public import Bloch.Tiles.T030
+public import Bloch.Tiles.T038
+public import Bloch.Tiles.T045
+public import Bloch.Tiles.T056
 
 @[expose] public section
 namespace C57a.Bloch
@@ -33,7 +58,7 @@ private theorem box414_7 : Covered ⟨-68719476736, 0, 28432683499, -46385646796
   @joinChecked ⟨-68719476736, 0, 28432683499, -463856467968, -347892350976⟩ ⟨-64424509440, 14216341749, 42649025249, -231928233984, -231928233984⟩ 3 (-347892350976) box414_1 box414_6
 
 private theorem box414_8 : Covered ⟨-68719476736, 0, 28432683499, -231928233984, -347892350976⟩ ⟨-64424509440, 14216341749, 42649025249, 0, -231928233984⟩ :=
-  checkedLeaf (-482416713) (-6436422728) [12639, 24700, 36977, 49319, 61607, 73872, 86197, 98337, 110625, 122913, 135201, 147757, 160045, 172333, 184621, 196872, 209059, 221331, 233621, 245922, 258191, 270479, 282767, 295237, 307525, 319726, 332067, 338211, 344355, 350505, 356667, 368975, 381277, 393333, 405679, 417961, 430199, 442551, 454839, 466979, 479251, 491539, 503827, 509971, 511507, 513325, 516397, 528685, 540973, 553261, 565512, 577699, 589988, 602272, 614574, 626874, 639162, 651450, 663730, 676169, 688178, 700466, 712754, 714290, 716119, 719185, 725329, 737631] (by decide +kernel)
+  Cache.leaf (-482416713) (-6436422728) [arc202,arc393,arc642,arc2372,arc419,arc2869,arc2566,arc1499,arc1792,arc2032,arc2031,arc383,arc67,arc35,arc17,arc1062,arc1199,arc442,arc8811,arc5686,arc1304,arc791,arc210,arc1208,arc201,arc97,arc5819,arc14949,arc21591,arc5327,arc14973,arc7573,arc3668,arc3669,arc2677,arc4282,arc4469,arc1020,arc445,arc1849,arc1760,arc1297,arc1561,arc3788,arc9675,arc10785,arc8123,arc2565,arc1589,arc822,arc768,arc609,arc2096,arc584,arc3728,arc3582,arc1836,arc312,arc4279,arc5428,arc3379,arc4070,arc7132,arc17629,arc11566,arc11556,arc8153,arc820] (by decide +kernel)
 
 private theorem box414_9 : Covered ⟨-68719476736, 0, 28432683499, -463856467968, -347892350976⟩ ⟨-64424509440, 14216341749, 42649025249, 0, -231928233984⟩ :=
   @joinChecked ⟨-68719476736, 0, 28432683499, -463856467968, -347892350976⟩ ⟨-64424509440, 14216341749, 42649025249, 0, -231928233984⟩ 3 (-231928233984) box414_7 box414_8

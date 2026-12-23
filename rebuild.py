@@ -35,11 +35,13 @@ if not deps:raise SystemExit('Missing package cache. Run lake exe cache get firs
 env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[obj,*deps])),LEAN_NUM_THREADS='1')
 shards=json.loads((base/'shards.json').read_text(encoding='utf8'))
 rows=['Bloch.Rows.R%03d'%i for i in range(0,265,3)]
+tiles=['Bloch.Tiles.T%03d'%i for i in range(75)]
+shared=['Bloch.ArcCache',*tiles]
 boxes=['Bloch.'+m for m in shards]
 initial=['Bloch.'+m for m in ['Arithmetic','GeoArith','Tables','Tree','Composition','Analysis','DualSoundness',
     'Harmonics','Rounding','GeometrySoundness','Cover','MainProof','Endpoint']]+['AnalysisAudit']
 final=['Bloch.Rows','Bloch.Root','Bloch.Replay','Solution','AxiomAudit']
-modules=initial+rows+boxes+final
+modules=initial+rows+shared+boxes+final
 src={m:base/(m.replace('.','/')+'.lean') for m in modules}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def objpath(m):return obj/(m.replace('.','/')+'.olean')
@@ -47,7 +49,14 @@ def fingerprint():return {m:digest(p) for m,p in src.items()}
 inputs=fingerprint()
 def stamp(ms):return hashlib.sha256((version+''.join(inputs[m] for m in ms)).encode()).hexdigest()
 prefix=stamp(initial);total=stamp(modules)
-def key(m):return total if m in final else prefix+inputs[m]
+# A change in any shared tile invalidates all cached box proofs.
+tile_prefix=hashlib.sha256((prefix+inputs['Bloch.ArcCache']).encode()).hexdigest()
+box_prefix=hashlib.sha256((tile_prefix+''.join(inputs[m] for m in tiles)).encode()).hexdigest()
+def key(m):
+    if m in final:return total
+    if m in boxes:return box_prefix+inputs[m]
+    if m in shared:return tile_prefix+inputs[m]
+    return prefix+inputs[m]
 def mark(m):return logs/(m+'.passed')
 def cached(m):
     p=objpath(m)
@@ -57,7 +66,8 @@ def report(state,note=''):
     nn=[shards[m[6:]] for m in boxes if m in passed]
     ri=sum(min(3,265-int(m[-3:])) for m in rows if m in passed)
     lines=[state, time.strftime('%Y-%m-%d %H:%M:%S'), 'PID: '+str(os.getpid()),version,
-        'Dual rows: %d / 265'%ri,'Coverage modules: %d / 1417'%len(nn),
+        'Dual rows: %d / 265'%ri,'Tile modules: %d / %d'%(len(passed.intersection(tiles)),len(tiles)),
+        'Coverage modules: %d / 1417'%len(nn),
         'Covered leaves: %d / 19211'%sum(t[0] for t in nn),
         'Pruned leaves: %d / 12703'%sum(t[1] for t in nn),
         'Arcs: %d / 1618551'%sum(t[2] for t in nn),
@@ -130,6 +140,9 @@ def phase(names,n,adaptive=False):
 try:
     report('STARTING')
     phase(initial,1)
+    adaptive=os.name=='nt' and cfg.jobs>4
+    phase(['Bloch.ArcCache'],1)
+    phase(tiles,cfg.jobs,adaptive=adaptive)
     # Only one memory-intensive row at a time, interleaved with geometric checks.
     pending=[r for r in rows if r not in passed]
     todo=[b for b in boxes if b not in passed]
@@ -138,7 +151,7 @@ try:
         group=[pending.pop(0)]+todo[:row_jobs-1]
         todo=todo[row_jobs-1:]
         phase(group,row_jobs)
-    phase(todo,cfg.jobs,adaptive=os.name=='nt' and cfg.jobs>4)
+    phase(todo,cfg.jobs,adaptive=adaptive)
     phase(final,1)
     if len(passed)!=len(modules) or inputs!=fingerprint():raise RuntimeError('Incomplete or changed input')
     audit=(logs/'AxiomAudit.log').read_text(encoding='utf8')

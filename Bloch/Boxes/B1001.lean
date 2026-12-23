@@ -1,6 +1,20 @@
 module
 
 public import Bloch.Composition
+public import Bloch.Tiles.T000
+public import Bloch.Tiles.T001
+public import Bloch.Tiles.T002
+public import Bloch.Tiles.T003
+public import Bloch.Tiles.T004
+public import Bloch.Tiles.T005
+public import Bloch.Tiles.T006
+public import Bloch.Tiles.T008
+public import Bloch.Tiles.T009
+public import Bloch.Tiles.T010
+public import Bloch.Tiles.T012
+public import Bloch.Tiles.T013
+public import Bloch.Tiles.T017
+public import Bloch.Tiles.T038
 
 @[expose] public section
 namespace C57a.Bloch
@@ -12,7 +26,7 @@ private theorem box1001_0 : Covered ⟨-51539607552, 42649025249, 142163417497, 
   checkedPrune 61 (by decide +kernel)
 
 private theorem box1001_1 : Covered ⟨-47244640256, 42649025249, 142163417497, 0, -463856467968⟩ ⟨-42949672960, 56865366999, 156379759247, 115964116992, 463856467968⟩ :=
-  checkedLeaf 411776903 (-3103163403) [12490, 24866, 31019, 32555, 34091, 37059, 49347, 61629, 73783, 86043, 98509, 110797, 123105, 135310, 147633, 159894, 172172, 184479, 196615, 209161, 221484, 233696, 245964, 258252, 270362, 282678, 294966, 307438, 319682, 325826, 327362, 329002, 332074, 344362, 356650, 368743, 381009, 393297, 405539, 417827, 430105, 442393, 454681, 466952, 479273, 491561, 504000, 516288, 528576, 540967, 553230, 565260, 577549, 589837, 602168, 614440, 626728, 638985, 651324, 663576, 675878, 688218, 700658, 712950, 725220, 737508] (by decide +kernel)
+  Cache.leaf 411776903 (-3103163403) [arc611,arc155,arc343,arc2151,arc14609,arc1641,arc890,arc1554,arc54,arc1060,arc213,arc84,arc368,arc748,arc156,arc185,arc3397,arc1795,arc232,arc1470,arc1160,arc3166,arc849,arc376,arc1606,arc262,arc63,arc514,arc539,arc802,arc3875,arc4173,arc1819,arc248,arc61,arc3485,arc143,arc229,arc3505,arc1761,arc5100,arc2341,arc1368,arc1205,arc1318,arc813,arc1496,arc980,arc905,arc6817,arc1348,arc363,arc872,arc1267,arc5101,arc604,arc214,arc1213,arc580,arc4702,arc140,arc1372,arc626,arc824,arc548,arc567] (by decide +kernel)
 
 private theorem box1001_2 : Covered ⟨-47244640256, 42649025249, 156379759247, 0, -463856467968⟩ ⟨-42949672960, 56865366999, 170596100997, 115964116992, 463856467968⟩ :=
   checkedPrune 61 (by decide +kernel)
